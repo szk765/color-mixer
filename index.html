@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGB Color Mixer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Color Mixer</h1>
+    </header>
+
+    <main class="app-container">
+        <!-- Preview Section -->
+        <section class="preview-section" id="preview-section">
+            <div class="color-preview" id="color-preview"></div>
+            <div class="color-codes">
+                <div class="code-item">
+                    <span class="label">HEX</span>
+                    <span class="value" id="hex-value">#000000</span>
+                </div>
+                <div class="code-item">
+                    <span class="label">RGB</span>
+                    <span class="value" id="rgb-value">rgb(0, 0, 0)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <!-- Red Channel -->
+            <div class="channel-control red-channel">
+                <div class="channel-header">
+                    <label for="red-slider">Red</label>
+                    <input type="number" id="red-input" class="channel-input" min="0" max="255" value="0" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <input type="range" id="red-slider" class="channel-slider" min="0" max="255" value="0">
+            </div>
+
+            <!-- Green Channel -->
+            <div class="channel-control green-channel">
+                <div class="channel-header">
+                    <label for="green-slider">Green</label>
+                    <input type="number" id="green-input" class="channel-input" min="0" max="255" value="0" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <input type="range" id="green-slider" class="channel-slider" min="0" max="255" value="0">
+            </div>
+
+            <!-- Blue Channel -->
+            <div class="channel-control blue-channel">
+                <div class="channel-header">
+                    <label for="blue-slider">Blue</label>
+                    <input type="number" id="blue-input" class="channel-input" min="0" max="255" value="0" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <input type="range" id="blue-slider" class="channel-slider" min="0" max="255" value="0">
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

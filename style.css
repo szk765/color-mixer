@@ -1,0 +1,244 @@
+:root {
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --bg-color: #0f172a; /* Slate 900 */
+    --card-bg: #1e293b; /* Slate 800 */
+    --text-primary: #f8fafc; /* Slate 50 */
+    --text-secondary: #94a3b8; /* Slate 400 */
+    --red-color: #ef4444;
+    --green-color: #22c55e;
+    --blue-color: #3b82f6;
+    --slider-track-height: 6px;
+    --slider-thumb-size: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Prevent scrolling if fits */
+}
+
+/* Header */
+.app-header {
+    padding: 1rem;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.app-header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+/* Layout */
+.app-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Preview Section */
+.preview-section {
+    flex: 4; /* Takes up ~40% space relative to controls (flex 6) */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #000; /* Fallback */
+    transition: background-color 0.1s ease-out;
+}
+
+.color-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.color-codes {
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent background for readability */
+    backdrop-filter: blur(8px);
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.code-item .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.code-item .value {
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* Controls Section */
+.controls-section {
+    flex: 6;
+    background-color: var(--card-bg);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+    z-index: 2; /* Sit on top of preview slightly */
+}
+
+.channel-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.channel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.channel-header label {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Channel Colors */
+.red-channel label { color: var(--red-color); }
+.green-channel label { color: var(--green-color); }
+.blue-channel label { color: var(--blue-color); }
+
+/* Input Styling */
+.channel-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 0.5rem;
+    border-radius: 8px;
+    width: 80px;
+    text-align: center;
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.channel-input:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Remove Arrows from Number Input */
+.channel-input::-webkit-outer-spin-button,
+.channel-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.channel-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Slider Styling */
+.channel-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: var(--slider-track-height);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Slider Thumbs */
+.channel-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--card-bg); /* Match bg to create 'cutout' effect */
+    transition: transform 0.1s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.channel-slider::-webkit-slider-thumb:active {
+    transform: scale(1.1);
+}
+
+.channel-slider::-moz-range-thumb {
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--card-bg);
+    transition: transform 0.1s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Specific Slider Colors */
+.red-channel .channel-slider::-webkit-slider-thumb { background: var(--red-color); }
+.red-channel .channel-slider::-moz-range-thumb { background: var(--red-color); }
+
+.green-channel .channel-slider::-webkit-slider-thumb { background: var(--green-color); }
+.green-channel .channel-slider::-moz-range-thumb { background: var(--green-color); }
+
+.blue-channel .channel-slider::-webkit-slider-thumb { background: var(--blue-color); }
+.blue-channel .channel-slider::-moz-range-thumb { background: var(--blue-color); }
+
+/* Slider Tracks (Progress) - specialized coloring needs JS or complex CSS gradients.
+   For simplicity and "wow" factor, let's use a subtle gradient background for the track
+   that hints at the color.
+*/
+.red-channel .channel-slider {
+    background: linear-gradient(to right, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.5));
+}
+.green-channel .channel-slider {
+    background: linear-gradient(to right, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.5));
+}
+.blue-channel .channel-slider {
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.5));
+}
+
+@media (max-height: 600px) {
+    .controls-section {
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+}
